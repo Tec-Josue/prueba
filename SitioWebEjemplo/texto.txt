@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>App con Google Sheets</title>
+    <link rel="stylesheet" href="">
+</head>
+<body>
+    <h1>Datos de Google Sheets</h1>
+    <ul id="lista-datos">Cargando...</ul>
+
+    <script>
+        // URL PARA CONECTAR CON GOOGLE APPS SCRIPT
+        const urlApp = "https://script.google.com/macros/s/AKfycbwYuL92PB7dC3nDuKTbAV9YzIHY3xpD5dLFSHGUN7vhQKIdPwgzTfFHVxfuovRd3NM0Lg/exec";
+        
+        async function leerDatos() {
+            try {
+                const respuesta = await fetch(urlApp);
+                const datos = await respuesta.json();
+                
+                const lista = document.getElementById('lista-datos');
+                lista.innerHTML = ""; // Limpiar el "Cargando..."
+
+                datos.forEach(fila => {
+                    const li = document.createElement('li');
+                    li.textContent = fila.join(" - "); // Une las columnas con un guion
+                    lista.appendChild(li);
+                });
+            } catch (error) {
+                console.error("Error al obtener datos:", error);
+            }
+        }
+
+        leerDatos();
+    </script>
+</body>
+</html>
+
+
+
+
+<body class="bg-light">
+    <h1>Datos de Google Sheets</h1>
+    
+    <input type="text" id="buscador" placeholder="Buscar por nombre o dato..." style="margin-bottom: 20px; padding: 5px; width: 300px;">
+
+    <ul id="lista-datos">Cargando...</ul>
+
+    <script type="module" src="JS/main.js"></script>
+    
+    <script type="module">
+        import { renderizar } from './JS/main.js';
+        // Lógica del buscador
+        document.getElementById('buscador').addEventListener('input', (e) => {
+            const termino = e.target.value.toLowerCase();
+            // Aquí filtraríamos los datosGlobales (te enseñaré esto en el siguiente paso)
+        });
+    </script>
+</body>
+
+
+
+
+
+
+
+
+

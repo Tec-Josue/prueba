@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Favicon para evitar error 404 -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👤</text></svg>">
+    
+    <!-- Estilos personalizados -->
+    <!-- <link rel="stylesheet" href="CSS/styles.css"> -->
+</head>
+
+<body class="bg-light">
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link active" href="index.html">
+                        <i class="bi bi-people me-1"></i> Usuarios
+                    </a>
+                    <a class="nav-link active" href="CrearUsuarios.html">
+                        <i class="bi bi-person-plus me-1"></i> Registrar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container mt-4">
+        <!-- Barra de herramientas -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 mb-4 p-3 bg-white rounded shadow-sm">
+            <!-- Botones izquierda -->
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <a href="CrearUsuarios.html" class="btn btn-primary d-flex align-items-center">
+                    <i class="bi bi-plus me-2"></i>
+                    <span>Agregar Usuario</span>
+                </a>
+            </div>
+
+            <!-- Buscador -->
+            <div class="d-flex align-items-center flex-grow-1" style="min-width: 250px; max-width: 400px;">
+                <label for="buscador" class="d-none d-md-inline me-2 fw-medium">Buscar:</label>
+                <div class="position-relative flex-grow-1">
+                    <input type="search" id="buscador" class="form-control border-primary" 
+                           style="padding-left: 40px;" 
+                           placeholder="Buscar por nombre, apellido, ID...">
+                    <i class="bi bi-search position-absolute" 
+                       style="left: 15px; top: 50%; transform: translateY(-50%); color: #6c757d;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de usuarios -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle mb-0">
+                        <thead class="table-primary" id="tabla-cabecera">
+                            <!-- Encabezado se llena con JavaScript -->
+                        </thead>
+                        <tbody id="tabla-cuerpo" class="table-group-divider">
+                            <!-- Contenido se llena con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Indicador para móviles -->
+                <div class="d-block d-md-none text-center py-3 border-top bg-light">
+                    <small class="text-muted">
+                        <i class="bi bi-arrow-left-right me-1"></i>
+                        Desliza horizontalmente para ver más información
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor para alertas (se posiciona dinámicamente) -->
+    <div id="contenedorAlerta" 
+         style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; width: auto; min-width: 300px; pointer-events: none;">
+    </div>
+
+    <!-- Modal de confirmación para eliminar -->
+    <div class="modal fade" id="modalConfirmarEliminar" tabindex="-1" aria-labelledby="modalEliminarLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 bg-light">
+                    <h5 class="modal-title w-100 text-center text-danger" id="modalEliminarLabel">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Confirmar Eliminación
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-3">
+                        <i class="bi bi-person-x display-4 text-danger"></i>
+                    </div>
+                    <p class="lead">¿Está seguro de eliminar al usuario?</p>
+                    <p class="fs-5 fw-bold text-primary" id="nombreAEliminar"></p>
+                    <p class="text-muted small">Esta acción no se puede deshacer</p>
+                </div>
+                <div class="modal-footer border-0 bg-light">
+                    <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-2"></i>Cancelar
+                    </button>
+                    <button type="button" id="btnConfirmarBorrado" class="btn btn-danger px-4">
+                        <i class="bi bi-trash me-2"></i>Eliminar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts en ORDEN CORRECTO -->
+    
+    <!-- 1. Bootstrap JS (primero porque nuestras funciones lo necesitan) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 2. Nuestro archivo API -->
+    <script src="JS/api.js"></script>
+    
+    <!-- 3. Nuestro archivo principal (corregido) -->
+    <script src="JS/main.js"></script>
+    
+    <!-- 4. Script de inicialización y verificación -->
+    <script>
+        console.log("=== INICIALIZACIÓN DE LA APLICACIÓN ===");
+        console.log("Tiempo:", new Date().toLocaleTimeString());
+        
+        // Verificar que las funciones esenciales estén disponibles
+        setTimeout(function() {
+            console.log("\n🔍 VERIFICACIÓN DE FUNCIONES:");
+            console.log("1. Bootstrap cargado:", typeof bootstrap !== 'undefined' ? '✅' : '❌');
+            console.log("2. obtenerDatos disponible:", typeof obtenerDatos !== 'undefined' ? '✅' : '❌');
+            console.log("3. cargarApp disponible:", typeof cargarApp !== 'undefined' ? '✅' : '❌');
+            console.log("4. renderizar disponible:", typeof renderizar !== 'undefined' ? '✅' : '❌');
+            
+            // Verificar elementos del DOM
+            console.log("\n🔍 VERIFICACIÓN DEL DOM:");
+            console.log("   #tabla-cuerpo:", document.getElementById('tabla-cuerpo') ? '✅ Encontrado' : '❌ No encontrado');
+            console.log("   #buscador:", document.getElementById('buscador') ? '✅ Encontrado' : '❌ No encontrado');
+            console.log("   #contenedorAlerta:", document.getElementById('contenedorAlerta') ? '✅ Encontrado' : '❌ No encontrado');
+            console.log("   #modalConfirmarEliminar:", document.getElementById('modalConfirmarEliminar') ? '✅ Encontrado' : '❌ No encontrado');
+            
+            // Si cargarApp está disponible pero no se ha ejecutado, forzar ejecución
+            if (typeof cargarApp === 'function') {
+                const cuerpo = document.getElementById('tabla-cuerpo');
+                if (cuerpo && !cuerpo.innerHTML.trim()) {
+                    console.log("\n🔄 La tabla está vacía, ejecutando cargarApp...");
+                    setTimeout(function() {
+                        cargarApp();
+                    }, 500);
+                }
+            } else {
+                console.error("❌ ERROR: cargarApp no está disponible como función");
+                console.log("Intentando recargar la página en 3 segundos...");
+                setTimeout(function() {
+                    location.reload();
+                }, 3000);
+            }
+            
+        }, 1000); // Esperar 1 segundo para que todo cargue
+    </script>
+
+    <!-- Mensaje de carga inicial -->
+    <div id="mensaje-inicial" class="text-center mt-4 text-muted" style="display: none;">
+        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+        <span>Cargando aplicación...</span>
+    </div>
+    
+    <script>
+        // Mostrar mensaje de carga inicial
+        document.addEventListener('DOMContentLoaded', function() {
+            const mensaje = document.getElementById('mensaje-inicial');
+            if (mensaje) mensaje.style.display = 'block';
+            
+            // Ocultar después de 3 segundos
+            setTimeout(function() {
+                if (mensaje) mensaje.style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

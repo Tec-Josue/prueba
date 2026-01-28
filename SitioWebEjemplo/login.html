@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link active" href="index.html">Home</a>
+                    <a class="nav-link active" aria-current="page" href="usuarios.html">Usuarios</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid d-flex justify-content-center align-items-center p-3" style="min-height: 80vh; width: 100%;">
+    <div class="row justify-content-center w-100 m-0">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4 col-xxl-3">
+            <div class="card shadow-lg p-4 w-100">
+                <div class="card-body p-4" style="padding: 2rem 1.5rem !important;">
+                    <!-- Título -->
+                    <div class="text-center mb-4">
+                        <h3 class="fw-bold text-dark mb-2" style="font-size: 1.5rem;">Iniciar sesión</h3>
+                        <!--<p class="text-muted mb-0" style="font-size: 0.9rem;">Ingresa tus credenciales</p>-->
+                    </div>
+                    
+                    <form>
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <div class="form-floating">
+                                <input type="email" 
+                                       id="emailInput" 
+                                       class="form-control" 
+                                       placeholder="correo@ejemplo.com" 
+                                       required
+                                       autocomplete="email"
+                                       style="height: 50px; font-size: 0.95rem;">
+                                <label for="emailInput" style="font-size: 0.9rem; padding: 0.8rem;">
+                                    Correo electrónico
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Contraseña -->
+                        <div class="mb-4">
+                            <div class="form-floating">
+                                <input type="password" 
+                                       id="passwordInput" 
+                                       class="form-control" 
+                                       placeholder="Contraseña" 
+                                       required
+                                       autocomplete="current-password"
+                                       style="height: 50px; font-size: 0.95rem;">
+                                <label for="passwordInput" style="font-size: 0.9rem; padding: 0.8rem;">
+                                    Contraseña
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Botón -->
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary w-100"> Entrar</button>
+                        </div>
+                        
+                        <!-- Enlace opcional 
+                        <div class="text-center">
+                            <a href="#" 
+                               class="text-decoration-none"
+                               style="font-size: 0.85rem; color: #6c757d;">
+                                ¿Olvidaste tu contraseña?
+                            </a>
+                        </div>-->
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script type="module" src="JS/login.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

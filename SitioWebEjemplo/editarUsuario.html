@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--CSS  de bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--Iconos de bootstrap-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+   <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link active" href="index.html">Usuarios</a>
+                     <a class="nav-link active" href="CrearUsuarios.html">Registrar</a>
+                    <!-- <a class="nav-link active" aria-current="page" href="usuarios.html">Usuarios</a> -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <form id="miFormulario" class="container mt-4 p-4">
+        <input type="hidden" id="txtId">
+        <!--<form id="miFormulario" class="container mt-4 p-4 shadow rounded bg-light">-->
+
+        <br />
+        <div class="card text-center">
+            <h6 class="card-header">Detalles del Registro</h6>
+            <div class="card-body">
+                <input type="hidden" id="txtId">
+
+                <div class="row text-start">
+                    <div class="col-md-6 border-end">
+                        <div class="mb-3">
+                            <label class="text-muted small d-block">Nombres</label>
+                            <strong id="lblNombre" class="fs-6">-</strong>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small d-block">Apellidos</label>
+                            <strong id="lblApellido" class="fs-6">-</strong>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small d-block">Género</label>
+                            <strong id="lblGenero" class="fs-6">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 ps-md-4">
+                        <div class="mb-3">
+                            <label class="text-muted small d-block">Correo Electrónico</label>
+                            <strong id="lblCorreo" class="fs-6">-</strong>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small d-block">Fecha de Nacimiento</label>
+                            <strong id="lblFecha" class="fs-6">-</strong>
+                        </div>
+                        <!-- CAMPO DE TELEFONO -->
+                        <div class="mb-3">
+                            <label class="text-muted small d-block">Teléfono</label>
+                            <strong id="lblTelefono" class="fs-6">-</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer text-muted">
+                <a type="button" href="index.html" class="btn btn-dark"> <i class="bi bi-arrow-left"></i> Regresar</a>
+            </div>
+        </div>
+    </form>
+
+    <script type="module" src="JS/editarUsuario.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
